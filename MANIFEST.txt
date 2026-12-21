@@ -1,0 +1,6 @@
+KnitKit
+index.html — the app
+knitkit-hero.webp — hero photo
+knitkit-flatlay.webp — flat-lay photo
+favicon.svg, 404.html, robots.txt, sitemap.xml
+Docs: GAUGE.md YARN.md SIZES.md CARE.md PATTERNS.md ACCESSIBILITY.md PRIVACY.md
