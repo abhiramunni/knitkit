@@ -23,3 +23,5 @@ Open `index.html` in any browser.
 
 ## Licence
 MIT — see LICENSE.
+
+Built with warm editorial design: ivory, espresso, bronze and terracotta.
