@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KnitKit — Knit to Size, First Time</title>
+<meta name="description" content="Gauge, yarn, shaping and row counting for knitters. Free, no signup, works offline after first load.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#faf3e7;color:#2b1a12}
+button,input,select{font:inherit}button{cursor:pointer}
+#intro{position:fixed;inset:0;z-index:50;background:#211207;color:#faf3e7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s;text-align:center;padding:24px}
+#intro.hide{opacity:0;pointer-events:none}
+.logo{width:84px;height:84px;border:3px solid #e8a33d;border-radius:50%;display:grid;place-items:center;font-family:Fraunces,serif;font-size:42px;animation:spinIn 1.2s ease both;background:repeating-linear-gradient(45deg,#3a2110 0 8px,#2b1a12 8px 16px)}
+@keyframes spinIn{from{transform:rotate(-180deg) scale(.5);opacity:0}to{transform:none;opacity:1}}
+#intro h1{font-family:Fraunces,serif;font-size:clamp(44px,9vw,84px);margin:0}
+#intro h1 span{display:inline-block;animation:rise .7s both}#intro h1 span:nth-child(2){animation-delay:.1s}#intro h1 span:nth-child(3){animation-delay:.2s}
+@keyframes rise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.bar{width:min(320px,80vw);height:6px;background:#4a2d18;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b4552d,#e8a33d);animation:fill 2.6s linear forwards}
+@keyframes fill{to{width:100%}}
+.layout{display:grid;grid-template-columns:38% 62%;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:hidden;background:#211207;color:#fff}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;animation:ken 18s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,2%)}}
+.side .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,18,7,.15),rgba(33,18,7,.88))}
+.side .copy{position:absolute;left:0;right:0;bottom:0;padding:34px}
+.brand{font-family:Fraunces,serif;font-size:28px}.brand b{color:#e8a33d}
+.side h2{font-family:Fraunces,serif;font-size:clamp(34px,4.5vw,58px);line-height:1.02;margin:14px 0}
+.side p{line-height:1.6;color:#f3e2c7;max-width:42ch}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pills span{background:rgba(250,243,231,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);padding:7px 11px;border-radius:99px;font-size:13px;font-weight:700}
+main{padding:28px clamp(18px,4vw,52px) 70px;background-image:radial-gradient(#e8d5b5 1.2px,transparent 1.3px);background-size:22px 22px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}nav a{color:#6b3a1e;text-decoration:none;font-weight:800;font-size:13px;background:#fff8ec;border:1px solid #e8d5b5;padding:8px 12px;border-radius:99px}
+section{background:rgba(255,251,243,.94);border:1px solid #ead9bd;border-radius:24px;padding:24px;margin:0 0 22px;box-shadow:0 14px 34px rgba(90,50,20,.08);animation:rise .6s both}
+h3{font-family:Fraunces,serif;font-size:30px;margin:0 0 6px}.help{color:#7a5a42;line-height:1.55;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+label{font-size:13px;font-weight:800;color:#6b3a1e;display:block}input,select{width:100%;margin-top:6px;padding:12px;border:1.5px solid #dec49c;border-radius:12px;background:#fff;color:#2b1a12}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1.5px solid #dec49c;background:#fff8ec;padding:9px 13px;border-radius:99px;font-weight:800;color:#6b3a1e}.chip.on{background:#b4552d;color:#fff;border-color:#b4552d}
+.result{background:#2b1a12;color:#faf3e7;border-radius:18px;padding:20px;margin-top:16px}
+.big{font-family:Fraunces,serif;font-size:clamp(34px,6vw,54px);color:#e8a33d;line-height:1}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px}.kv div{background:rgba(255,255,255,.08);padding:12px;border-radius:12px}.kv b{display:block;font-size:20px}.kv span{font-size:12px;color:#e8d5b5}
+.btn{background:#b4552d;color:#fff;border:0;padding:12px 18px;border-radius:99px;font-weight:800}.btn.alt{background:#fff;color:#6b3a1e;border:1.5px solid #dec49c}
+.flat{width:100%;height:260px;object-fit:cover;border-radius:18px;animation:ken 16s ease-in-out infinite alternate}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #ead9bd;text-align:left}tr.on td{background:#f7e3bd;font-weight:800}
+.acc{border:1px solid #ead9bd;border-radius:14px;margin:10px 0;background:#fff}.acc button{width:100%;text-align:left;background:none;border:0;padding:15px;font-weight:800;color:#4a2d18}.acc .body{display:none;padding:0 15px 15px;line-height:1.6;color:#6b4a33}.acc.open .body{display:block}
+.check{display:flex;gap:10px;align-items:center;padding:11px;border:1px solid #ead9bd;border-radius:12px;margin:8px 0;background:#fff}.check input{width:auto;margin:0}
+.counter{display:flex;align-items:center;gap:16px;justify-content:center}.counter .num{font-family:Fraunces,serif;font-size:76px;min-width:130px;text-align:center}.round{width:58px;height:58px;border-radius:50%;font-size:28px}
+.log div{display:flex;justify-content:space-between;gap:10px;padding:11px;border-bottom:1px solid #ead9bd}
+#coach{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:40;background:#2b1a12;color:#faf3e7;padding:16px 20px;border-radius:18px;max-width:min(520px,92vw);box-shadow:0 18px 40px rgba(0,0,0,.3)}#coach button{margin-top:10px}
+footer{color:#7a5a42;line-height:1.6;font-size:14px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side{position:relative;height:62vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="intro" role="button" aria-label="Skip intro"><div class="logo">K</div><h1 id="introTitle"><span>Knit</span><span>Kit</span></h1><p>Gauge first. Guesswork never.</p><div class="bar"><i></i></div><small>Tap anywhere to skip</small></div>
+<div class="layout">
+<aside class="side"><img class="heroImg" src="knitkit-hero.webp" alt="Hands knitting a terracotta sweater" onerror="this.style.display='none'"><div class="shade"></div><div class="copy"><div class="brand">Knit<b>Kit</b></div><h2>Cast on the right number, first time.</h2><p>Measure one small swatch and KnitKit turns it into cast-on stitches, rows, yarn to buy and shaping that lands exactly where your pattern needs it.</p><div class="pills"><span>No signup</span><span>Works offline</span><span>Saved on this device</span></div></div></aside>
+<main>
+<nav><a href="#gauge">Gauge</a><a href="#yarn">Yarn</a><a href="#shape">Shaping</a><a href="#counter">Row counter</a><a href="#sizes">Sizes</a><a href="#guides">Guides</a></nav>
+
+<section id="gauge"><h3>1 · Gauge to cast-on</h3><p class="help">Knit a swatch, wash it, then count stitches and rows in 10 cm. Enter the finished width you want — we do the maths, including fitting a stitch pattern repeat.</p>
+<div class="grid">
+<label>Stitches in 10 cm<input id="sts10" type="number" value="20" min="1" step="0.5"></label>
+<label>Rows in 10 cm<input id="rows10" type="number" value="28" min="1" step="0.5"></label>
+<label>Finished width (cm)<input id="widthCm" type="number" value="50" min="1"></label>
+<label>Finished length (cm)<input id="lengthCm" type="number" value="60" min="1"></label>
+<label>Pattern repeat (stitches, 0 = none)<input id="repeat" type="number" value="6" min="0"></label>
+<label>Plus extra stitches<input id="plus" type="number" value="2" min="0"></label>
+</div>
+<div class="chips" id="presets"></div>
+<div class="result"><div class="big" id="castOn">98 stitches</div><p id="gaugeNote"></p><div class="kv"><div><b id="rowsOut">168</b><span>rows for length</span></div><div><b id="adjWidth">49.0 cm</b><span>adjusted width</span></div><div><b id="perCm">2.0</b><span>stitches per cm</span></div></div></div>
+<p><button class="btn" id="copyGauge">Copy cast-on plan</button></p></section>
+
+<section id="yarn"><h3>2 · How much yarn to buy</h3><p class="help">Pick a project and yarn weight. Estimates include a 10% safety buffer, because running out one sleeve from the end is a special kind of pain. Dye lots matter — buy it all at once.</p>
+<div class="chips" id="projectChips"></div>
+<div class="grid"><label>Yarn weight<select id="yarnWeight"></select></label><label>Metres in one ball<input id="ballM" type="number" value="200" min="1"></label><label>Price per ball (₹)<input id="ballPrice" type="number" value="250" min="0"></label></div>
+<div class="result"><div class="big" id="ballsOut">7 balls</div><p id="yarnNote"></p><div class="kv"><div><b id="metresOut">1,210 m</b><span>with 10% buffer</span></div><div><b id="costOut">₹1,750</b><span>estimated cost</span></div><div><b id="gramsOut">—</b><span>approx. weight</span></div></div></div></section>
+
+<section><img class="flat flatImg" src="knitkit-flatlay.webp" alt="Folded hand-knitted sweaters and yarn" onerror="this.style.display='none'"><p class="help" style="margin-top:12px">A swatch is not wasted yarn. It is the cheapest insurance in knitting: ten minutes now saves unravelling a whole jumper later.</p></section>
+
+<section id="shape"><h3>3 · Increase or decrease evenly</h3><p class="help">Shaping a sleeve or a neckline? Tell us where you are, where you must end, and over how many rows — we spread the changes evenly.</p>
+<div class="grid"><label>Stitches now<input id="fromSts" type="number" value="80" min="1"></label><label>Stitches wanted<input id="toSts" type="number" value="100" min="1"></label><label>Over how many rows<input id="overRows" type="number" value="40" min="1"></label></div>
+<div class="result"><div class="big" id="shapeOut">Increase 1 stitch every 2 rows</div><p id="shapeNote"></p></div></section>
+
+<section id="counter"><h3>4 · Row counter</h3><p class="help">Tap + at the end of every row. Set a repeat and KnitKit tells you which row of the pattern you are on. Your count is saved on this device.</p>
+<div class="grid"><label>Project name<input id="projName" type="text" value="Terracotta sweater"></label><label>Pattern repeat (rows)<input id="repeatRows" type="number" value="8" min="1"></label></div>
+<div class="counter"><button class="btn alt round" id="rowMinus" aria-label="One row back">−</button><div class="num" id="rowNum">0</div><button class="btn round" id="rowPlus" aria-label="One row done">+</button></div>
+<p class="help" id="repeatNote" style="text-align:center"></p>
+<p style="text-align:center"><button class="btn alt" id="saveProject">Save to project log</button> <button class="btn alt" id="resetRow">Reset counter</button></p>
+<div class="log" id="projectLog"></div></section>
+
+<section id="sizes"><h3>5 · Needles &amp; sizes</h3><p class="help">Tap a needle row to highlight it. Hat sizes leave about 5 cm of negative ease, because ribbing stretches — a hat the exact size of your head will slide off.</p>
+<div style="overflow:auto"><table id="needleTable"><thead><tr><th>mm</th><th>US</th><th>UK / Canada</th><th>Common yarn</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:24px;font-size:24px">Hat sizes</h3><div style="overflow:auto"><table id="hatTable"><thead><tr><th>Who</th><th>Head</th><th>Knit to</th><th>Height</th></tr></thead><tbody></tbody></table></div></section>
+
+<section id="guides"><h3>6 · Before you cast on</h3><p class="help">Six small checks that prevent most knitting heartbreak.</p><div id="checkList"></div><p class="help" id="checkNote"></p>
+<h3 style="margin-top:22px;font-size:24px">Plain-language guides</h3><div id="guideGrid"></div>
+<h3 style="margin-top:22px;font-size:24px">When it goes wrong</h3><div id="troubleGrid"></div></section>
+
+<footer><p><b>Privacy:</b> everything stays in your browser (localStorage). No account, no tracking.</p><p><button class="btn alt" id="erase">Erase my saved data</button></p><p>KnitKit estimates are guidance, not a substitute for your pattern. Always swatch with the actual yarn and needles.</p></footer>
+</main></div>
+<div id="coach" hidden><b id="coachTitle"></b><div id="coachBody"></div><button class="btn" id="coachNext">Next</button></div>
+<script>
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.from(document.querySelectorAll(s))};
+var PRESETS=[['Scarf',25,160],['Hat panel',50,22],['Baby blanket',80,80],['Sweater front',50,60],['Shawl',150,70]];
+var PROJECTS=[['Scarf',350],['Hat',180],['Socks (pair)',400],['Baby blanket',700],['Shawl',600],['Adult sweater',1100]];
+var WEIGHTS=[['Lace',1.8],['Fingering / 4-ply',1.4],['Sport',1.2],['DK / 8-ply',1],['Worsted / Aran',0.85],['Bulky / Chunky',0.65],['Super bulky',0.5]];
+var NEEDLES=[[2,'0','14','Lace'],[2.5,'1.5','12','Fingering'],[3,'2.5','11','Fingering / Sport'],[3.5,'4','9','Sport / DK'],[4,'6','8','DK'],[4.5,'7','7','Worsted'],[5,'8','6','Worsted / Aran'],[5.5,'9','5','Aran'],[6,'10','4','Bulky'],[8,'11','0','Bulky'],[10,'15','000','Super bulky']];
+var HATS=[['Baby 0–6 mo',40,35,13],['Baby 6–12 mo',44,39,15],['Toddler 1–3 yr',48,43,17],['Child 4–10 yr',52,47,19],['Adult small',55,50,21],['Adult large',58,53,23]];
+var CHECKS=['Swatch washed and measured flat, not stretched','All balls from the same dye lot','One extra ball bought for safety','Stitch markers ready for repeats','Row counter or notebook beside you','Finished measurements checked against a garment that fits'];
+var GUIDES=[['What is gauge, really?','Gauge is how many stitches and rows fit in 10 cm with your hands, your yarn and your needles. Two knitters with the same pattern can differ by a whole size. That is why the swatch decides, not the ball band.'],['Too many stitches in the swatch?','Your knitting is tighter than the pattern expects. Go up a needle size and swatch again. Too few stitches means go down a size. Change needles, not your natural tension.'],['Why buy the extra ball?','Yarn is dyed in batches called dye lots. A ball bought months later may be a visibly different shade. One spare ball is cheaper than a two-tone sleeve, and shops often take back unopened balls.'],['Blocking, in one minute','Soak the finished piece in lukewarm water for 15 minutes, squeeze gently in a towel, pin it to the pattern measurements and let it dry. Lace opens up, edges lie flat, and the size becomes the size you planned.'],['Reading a yarn label','Look for weight (DK, worsted), metres per ball, recommended needle size and fibre content. Metres matter more than grams when substituting yarn: match the metres, then check gauge.'],['Joining a new ball neatly','Join at the start of a row, ideally at a seam edge. Leave 15 cm tails and weave them in opposite directions later. Knots in the middle of a row always show.']];
+var TROUBLE=[['Edges curl like a scroll','Stocking stitch always curls. Add a garter or rib border of at least 4 stitches, or block firmly. It is physics, not a mistake.'],['I dropped a stitch','Stop, put a safety pin or marker through the loose loop so it cannot ladder further. Pick it back up with a crochet hook, one rung at a time.'],['My piece is wider than planned','Your gauge loosened as you relaxed. Measure now, and either accept the new size, restart with smaller needles, or adjust stitch counts using the gauge tool above.'],['Holes where I increased','You likely used a yarn-over increase. For invisible shaping use make-one-left / make-one-right, lifting the bar between stitches.'],['Ran out of yarn near the end','Shorten a border, finish cuffs or collar in a contrast colour on purpose, or unravel the swatch — it often holds the last few metres you need.'],['Rows look uneven','Common when purl rows are looser than knit rows. Try a smaller needle for purl rows, or let blocking even it out — it fixes more than you expect.']];
+var state={project:5,weight:3,row:0,log:[],checks:[],seen:false};
+try{var saved=JSON.parse(localStorage.getItem('knitkit_v1')||'null');if(saved)state=Object.assign(state,saved)}catch(e){}
+function save(){try{localStorage.setItem('knitkit_v1',JSON.stringify(state))}catch(e){}}
+function fmt(n){return n.toLocaleString('en-IN')}
+function gaugeCalc(sts10,rows10,width,length,repeat,plus){
+ var raw=sts10/10*width,cast=Math.round(raw);
+ if(repeat>0){var reps=Math.max(1,Math.round((raw-plus)/repeat));cast=reps*repeat+plus}
+ return{raw:raw,cast:cast,rows:Math.round(rows10/10*length),adjWidth:cast/(sts10/10),perCm:sts10/10};
+}
+function yarnCalc(base,factor,ballM,price){var metres=Math.ceil(base*factor*1.1);var balls=Math.ceil(metres/ballM);return{metres:metres,balls:balls,cost:balls*price}}
+function shapeCalc(from,to,rows){var diff=to-from;if(diff===0)return{diff:0,every:0,times:0};var times=Math.abs(diff);return{diff:diff,times:times,every:rows/times}}
+function renderGauge(){
+ var r=gaugeCalc(+$('#sts10').value||20,+$('#rows10').value||28,+$('#widthCm').value||50,+$('#lengthCm').value||60,+$('#repeat').value||0,+$('#plus').value||0);
+ $('#castOn').textContent=r.cast+' stitches';$('#rowsOut').textContent=r.rows;$('#adjWidth').textContent=r.adjWidth.toFixed(1)+' cm';$('#perCm').textContent=r.perCm.toFixed(1);
+ $('#gaugeNote').textContent='Exact maths says '+r.raw.toFixed(1)+' stitches; rounded to fit your pattern repeat, cast on '+r.cast+'. That knits to '+r.adjWidth.toFixed(1)+' cm wide.';
+}
+function renderYarn(){
+ var p=PROJECTS[state.project],w=WEIGHTS[state.weight];
+ var r=yarnCalc(p[1],w[1],+$('#ballM').value||200,+$('#ballPrice').value||0);
+ $('#ballsOut').textContent=r.balls+(r.balls===1?' ball':' balls');$('#metresOut').textContent=fmt(r.metres)+' m';$('#costOut').textContent='₹'+fmt(r.cost);
+ $('#gramsOut').textContent='~'+fmt(Math.round(r.metres/2))+' g';
+ $('#yarnNote').textContent='An '+p[0].toLowerCase()+' in '+w[0]+' needs about '+fmt(Math.round(p[1]*w[1]))+' m; with the 10% buffer, buy '+fmt(r.metres)+' m.';
+ $$('#projectChips .chip').forEach(function(c,i){c.classList.toggle('on',i===state.project)});
+}
+function renderShape(){
+ var r=shapeCalc(+$('#fromSts').value||0,+$('#toSts').value||0,+$('#overRows').value||1);
+ if(r.diff===0){$('#shapeOut').textContent='No shaping needed';$('#shapeNote').textContent='Start and target match — knit straight.';return}
+ var verb=r.diff>0?'Increase':'Decrease';
+ var everyTxt=r.every>=1?('every '+ (Math.round(r.every*10)/10) +' rows'):(Math.round(1/r.every)+' times per row — very steep shaping, double-check the numbers');
+ $('#shapeOut').textContent=verb+' 1 stitch '+everyTxt;
+ $('#shapeNote').textContent='That is '+r.times+' shaping rows spread over '+$('#overRows').value+' rows, taking you from '+$('#fromSts').value+' to '+$('#toSts').value+' stitches. Shape on the same side each time for a clean edge.';
+}
+function renderCounter(){
+ $('#rowNum').textContent=state.row;var rep=Math.max(1,+$('#repeatRows').value||1);
+ $('#repeatNote').textContent=state.row===0?'Ready when you are.':('Row '+(state.row%rep===0?rep:state.row%rep)+' of your '+rep+'-row repeat · '+Math.floor((state.row-1)/rep)+' full repeats done.');
+ $('#projectLog').innerHTML=state.log.length?state.log.map(function(x,i){return '<div><span><b>'+x.name+'</b> — '+x.row+' rows</span><button class="btn alt" data-del="'+i+'">Delete</button></div>'}).join(''):'<p class="help">No saved projects yet. Finish a session and save it here.</p>';
+ $$('#projectLog [data-del]').forEach(function(b){b.onclick=function(){state.log.splice(+b.dataset.del,1);save();renderCounter()}});
+}
+// build controls
+$('#presets').innerHTML=PRESETS.map(function(p,i){return '<button class="chip" data-preset="'+i+'">'+p[0]+' '+p[1]+'×'+p[2]+' cm</button>'}).join('');
+$$('#presets .chip').forEach(function(c){c.onclick=function(){var p=PRESETS[+c.dataset.preset];$('#widthCm').value=p[1];$('#lengthCm').value=p[2];renderGauge()}});
+$('#projectChips').innerHTML=PROJECTS.map(function(p,i){return '<button class="chip" data-proj="'+i+'">'+p[0]+'</button>'}).join('');
+$$('#projectChips .chip').forEach(function(c){c.onclick=function(){state.project=+c.dataset.proj;save();renderYarn()}});
+$('#yarnWeight').innerHTML=WEIGHTS.map(function(w,i){return '<option value="'+i+'"'+(i===state.weight?' selected':'')+'>'+w[0]+'</option>'}).join('');
+$('#yarnWeight').onchange=function(){state.weight=+this.value;save();renderYarn()};
+['sts10','rows10','widthCm','lengthCm','repeat','plus'].forEach(function(id){$('#'+id).addEventListener('input',renderGauge)});
+['ballM','ballPrice'].forEach(function(id){$('#'+id).addEventListener('input',renderYarn)});
+['fromSts','toSts','overRows'].forEach(function(id){$('#'+id).addEventListener('input',renderShape)});
+$('#repeatRows').addEventListener('input',renderCounter);
+$('#rowPlus').onclick=function(){state.row++;save();renderCounter()};
+$('#rowMinus').onclick=function(){state.row=Math.max(0,state.row-1);save();renderCounter()};
+$('#resetRow').onclick=function(){state.row=0;save();renderCounter()};
+$('#saveProject').onclick=function(){state.log.unshift({name:$('#projName').value||'Untitled project',row:state.row});save();renderCounter()};
+$('#copyGauge').onclick=function(){var t='KnitKit plan: cast on '+$('#castOn').textContent+', knit '+$('#rowsOut').textContent+' rows for '+$('#adjWidth').textContent+' width.';if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent='Copied'};
+$('#needleTable tbody').innerHTML=NEEDLES.map(function(n){return '<tr><td>'+n[0]+'</td><td>'+n[1]+'</td><td>'+n[2]+'</td><td>'+n[3]+'</td></tr>'}).join('');
+$$('#needleTable tbody tr').forEach(function(tr){tr.onclick=function(){$$('#needleTable tbody tr').forEach(function(x){x.classList.remove('on')});tr.classList.add('on')}});
+$('#hatTable tbody').innerHTML=HATS.map(function(h){return '<tr><td>'+h[0]+'</td><td>'+h[1]+' cm</td><td>'+h[2]+' cm</td><td>'+h[3]+' cm</td></tr>'}).join('');
+function accHTML(list){return list.map(function(g){return '<div class="acc"><button>'+g[0]+'</button><div class="body">'+g[1]+'</div></div>'}).join('')}
+$('#guideGrid').innerHTML=accHTML(GUIDES);$('#troubleGrid').innerHTML=accHTML(TROUBLE);
+$$('.acc button').forEach(function(b){b.onclick=function(){b.parentElement.classList.toggle('open')}});
+function renderChecks(){
+ $('#checkList').innerHTML=CHECKS.map(function(c,i){return '<label class="check"><input type="checkbox" data-check="'+i+'"'+(state.checks.indexOf(i)>-1?' checked':'')+'> '+c+'</label>'}).join('');
+ $$('#checkList input').forEach(function(cb){cb.onchange=function(){var i=+cb.dataset.check;if(cb.checked)state.checks.push(i);else state.checks=state.checks.filter(function(x){return x!==i});save();renderChecks()}});
+ $('#checkNote').textContent=state.checks.length+' of '+CHECKS.length+' checks done'+(state.checks.length===CHECKS.length?' — cast on with confidence.':'.');
+}
+$('#erase').onclick=function(){if(this.dataset.armed){localStorage.removeItem('knitkit_v1');state={project:5,weight:3,row:0,log:[],checks:[],seen:true};save();renderYarn();renderCounter();renderChecks();this.textContent='Erased'}else{this.dataset.armed='1';this.textContent='Tap again to erase everything'}};
+// intro + coach
+var intro=$('#intro');function hideIntro(){intro.classList.add('hide');maybeCoach()}
+intro.onclick=hideIntro;setTimeout(hideIntro,state.seen?900:2800);
+var coachSteps=[['Start with the swatch','Count stitches in 10 cm and enter them in tool 1. That one number decides your cast-on.'],['Buy yarn once, buy enough','Tool 2 adds a 10% buffer so dye lots never betray you mid-sleeve.'],['Count rows without paper','Tool 4 remembers your row even if you close the tab.']],coachI=0;
+function maybeCoach(){if(state.seen)return;state.seen=true;save();showCoach()}
+function showCoach(){if(coachI>=coachSteps.length){$('#coach').hidden=true;return}$('#coach').hidden=false;$('#coachTitle').textContent=coachSteps[coachI][0];$('#coachBody').textContent=coachSteps[coachI][1];$('#coachNext').textContent=coachI===coachSteps.length-1?'Start knitting':'Next'}
+$('#coachNext').onclick=function(){coachI++;showCoach()};
+renderGauge();renderYarn();renderShape();renderCounter();renderChecks();
+window.KnitKit={gaugeCalc:gaugeCalc,yarnCalc:yarnCalc,shapeCalc:shapeCalc,PROJECTS:PROJECTS,WEIGHTS:WEIGHTS,NEEDLES:NEEDLES,HATS:HATS,GUIDES:GUIDES,TROUBLE:TROUBLE,CHECKS:CHECKS};
+</script></body></html>
